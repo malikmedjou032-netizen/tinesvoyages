@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accueil - Formulaire Voyage</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* 🌈 Fond animé doux */
+    .background {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(120deg, #00c6ff, #0072ff, #00e6a3);
+      background-size: 400% 400%;
+      animation: gradient 12s ease infinite;
+      z-index: -1;
+    }
+
+    @keyframes gradient {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Centrage */
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 40px 20px 60px;
+      gap: 20px;
+    }
+
+    .home-container {
+      text-align: center;
+      color: #fff;
+    }
+
+    /* Titres */
+    .title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+      opacity: 0.95;
+    }
+
+    /* Cartes */
+    .cards {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .card {
+      position: relative;
+      width: 280px;
+      height: 350px;
+      border-radius: 20px;
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.5s ease;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.5s ease, filter 0.5s ease;
+      z-index: 1;
+    }
+
+    /* 🌍 Images nettes et lumineuses */
+    .card[data-form="voyage"]::before {
+      background-image: url('https://c.animaapp.com/mh6mlxschy1pxC/img/rectangle-1.png');
+    }
+
+    .card[data-form="omra"]::before {
+      background-image: url('https://c.animaapp.com/mh6mlxschy1pxC/img/rectangle-3.png');
+    }
+
+    .card[data-form="visa"]::before {
+      background-image: url('https://c.animaapp.com/mh6mlxschy1pxC/img/rectangle-4.png');
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.15));
+      z-index: 2;
+      transition: opacity 0.4s ease;
+    }
+
+    /* Contenu */
+    .card-content {
+      position: absolute;
+      z-index: 3;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 85%;
+      transition: transform 0.4s ease;
+    }
+
+    .card h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.4em;
+      opacity: 0.95;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 🎇 Effets de survol */
+    .card:hover::before {
+      transform: scale(1.1);
+      filter: brightness(1.15) saturate(1.2);
+    }
+
+    .card:hover::after {
+      opacity: 0.2;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 20px 40px rgba(255, 215, 0, 0.4);
+    }
+
+    .card:hover .card-content {
+      transform: translate(-50%, -10px);
+    }
+
+    /* ======== HEADER LOGO + TITRE ======== */
+    .tines-header {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(120deg, #00c6ff, #0072ff);
+      border-radius: 0 0 50px 50px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .tines-bg {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 20% 80%, #2af59833, transparent 60%),
+        radial-gradient(circle at 80% 20%, #009efd33, transparent 60%);
+      animation: moveBg 8s infinite alternate ease-in-out;
+      filter: blur(60px);
+    }
+
+    @keyframes moveBg {
+      from {
+        transform: translate(-10%, -10%) scale(1.1);
+      }
+
+      to {
+        transform: translate(10%, 10%) scale(1.2);
+      }
+    }
+
+    .tines-glow {
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.15), transparent 70%);
+      filter: blur(100px);
+      animation: pulseGlow 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from {
+        opacity: 0.4;
+        transform: translateX(-50%) scale(1);
+      }
+
+      to {
+        opacity: 0.8;
+        transform: translateX(-50%) scale(1.1);
+      }
+    }
+
+    .tines-container {
+      position: relative;
+      text-align: center;
+      z-index: 10;
+      backdrop-filter: blur(10px) saturate(150%);
+      padding: 20px 40px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .tines-logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .tines-logo {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+      animation: float 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-8px);
+      }
+    }
+
+    .tines-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      animation: glowText 3s ease-in-out infinite alternate;
+    }
+
+    .tines-title span {
+      color: #aaffec;
+    }
+
+    @keyframes glowText {
+      from {
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+      }
+
+      to {
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.9);
+      }
+    }
+
+    .tines-subtitle {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 16px;
+      margin-top: 10px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      animation: fadeInUp 1.8s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+
+
+</head>
+
+<body>
+  <header class="tines-header">
+    <div class="tines-bg"></div>
+    <div class="tines-glow"></div>
+    <div class="tines-container">
+      <div class="tines-logo-wrap">
+        <img src="file:///C:/Users/ASUS/Downloads/Design%20sans%20titre%20(1).png" alt="TINES Voyages" class="tines-logo" />
+        <h1 class="tines-title">TINES <span>Voyages</span></h1>
+      </div>
+      <p class="tines-subtitle">Explorez, rêvez, voyagez 🌍</p>
+    </div>
+  </header>
+
+  <div class="background"></div>
+
+  <div class="wrapper">
+    <div class="home-container">
+      <h1 class="title">Nous réalisons vos rêves quelle que soit votre destination 🌍</h1>
+      <p class="subtitle">Choisissez une catégorie pour commencer :</p>
+
+      <div href="malik123.html" class="cards">
+        <div class="card" data-form="voyage" onclick="window.location.href='malik123.html'">
+          <div class="card-content">
+            <h2>Voyage</h2>
+            <p>Explorez le monde avec nos offres exclusives et sur mesure.</p>
+          </div>
+        </div>
+
+        <div class="card" data-form="omra" onclick="window.location.href='malik123.html'">
+          <div class="card-content">
+            <h2>Omra</h2>
+            <p>Organisez votre Omra avec sérénité et accompagnement complet.</p>
+          </div>
+        </div>
+
+        <div class="card" data-form="visa" onclick="window.location.href='malik123.html'">
+          <div class="card-content">
+            <h2>Visa</h2>
+            <p>Demandez votre visa rapidement et sans stress grâce à notre service.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulaire Voyage - Étapes</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* 🌈 Fond dégradé animé */
+    body {
+      height: 100vh;
+      background: linear-gradient(120deg, #0072ff, #00e6a3, #00c6ff);
+      background-size: 400% 400%;
+      animation: gradient 10s ease infinite;
+      display: flex; justify-content: center; align-items: center;
+      color: white;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 🧊 Conteneur principal */
+    .container {
+      width: 420px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(25px);
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 15px 60px rgba(0, 0, 0, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Barre de progression */
+    .progressbar {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      counter-reset: step;
+      margin-bottom: 35px;
+    }
+    .progressbar::before {
+      content: "";
+      position: absolute;
+      top: 50%; left: 0;
+      transform: translateY(-50%);
+      height: 4px;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+    }
+    .progress {
+      position: absolute;
+      top: 50%; left: 0;
+      transform: translateY(-50%);
+      height: 4px;
+      background: linear-gradient(90deg, #00ff99, #00e6ff);
+      width: 0%;
+      transition: 0.4s ease;
+      border-radius: 3px;
+    }
+    .progress-step {
+      width: 20px; height: 20px;
+      background-color: rgba(255,255,255,0.3);
+      border-radius: 50%;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+    .progress-step-active {
+      background: #00ff99;
+      transform: scale(1.2);
+    }
+
+    /* Formulaire */
+    form {
+      display: flex; flex-direction: column;
+    }
+    .input-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block; font-weight: 500;
+      margin-bottom: 5px; font-size: 15px;
+    }
+    input, select {
+      width: 100%; padding: 12px 15px;
+      border: none; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+    input::placeholder { color: #eee; }
+    input:focus, select:focus {
+      background: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 10px #00ff99;
+    }
+
+    /* Boutons */
+    .btns {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    button {
+      border: none; padding: 12px 25px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(90deg, #00ff99, #00e6ff);
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 255, 200, 0.3);
+    }
+    .btn-submit { background: linear-gradient(90deg, #0077ff, #00e6ff); }
+
+    /* Étapes */
+    .form-step {
+      display: none;
+      animation: fadeSlide 0.6s ease;
+      transform-origin: center;
+    }
+    .form-step-active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: perspective(600px) rotateY(-10deg) scale(0.95); }
+      to { opacity: 1; transform: perspective(600px) rotateY(0) scale(1); }
+    }
+
+    /* 🧾 Étape récap */
+    .recap {
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 15px;
+      line-height: 1.6em;
+      font-size: 15px;
+    }
+
+    /* ✅ Message final */
+    .final-step {
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+    .final-step h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #00ff99;
+    }
+    .final-step p {
+      opacity: 0.9;
+      font-size: 1.1rem;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+/* --- BOUTON RETOUR --- */
+.btn-retour {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.btn-retour:hover {
+  background: linear-gradient(90deg, #00ff99, #00e6ff);
+  box-shadow: 0 0 15px rgba(0, 255, 200, 0.4);
+  transform: translateY(-2px);
+}
+
+  </style>
+  <button class="btn-retour" onclick="window.location.href='Malik01.html'">← Retour</button>
+
+</head>
+<body>
+
+  <div class="container">
+    <div class="progressbar">
+      <div class="progress" id="progress"></div>
+      <div class="progress-step progress-step-active"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+    
+  
+    </div>
+
+    <form id="form">
+      <!-- Étape 1 -->
+      <div class="form-step form-step-active">
+        <h2>Étape 1/5</h2>
+        <div class="input-group">
+          <label>Nom complet</label>
+          <input type="text" id="nom" placeholder="Jean Dupont" required />
+        </div>
+        <div class="input-group">
+          <label>Téléphone</label>
+          <input type="tel" id="telephone" placeholder="06 12 34 56 78" required />
+        </div>
+        <div class="btns">
+          <button type="button" class="btn-next">Suivant</button>
+        </div>
+      </div>
+
+      <!-- Étape 2 -->
+      <div class="form-step">
+        <h2>Étape 2/5</h2>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="exemple@email.com" required />
+        </div>
+        <div class="btns">
+          <button type="button" class="btn-prev">Précédent</button>
+          <button type="button" class="btn-next">Suivant</button>
+        </div>
+      </div>
+
+      <!-- Étape 3 -->
+      <div class="form-step">
+        <h2>Étape 3/5</h2>
+        <div class="input-group">
+          <label>Destination</label>
+          <input type="text" id="destination" placeholder="Paris, Dubaï..." required />
+        </div>
+        <div class="btns">
+          <button type="button" class="btn-prev">Précédent</button>
+          <button type="button" class="btn-next">Suivant</button>
+        </div>
+      </div>
+
+      <!-- Étape 4 -->
+      <div class="form-step">
+        <h2>Étape 4/5</h2>
+        <div class="input-group">
+          <label>Date de départ</label>
+          <input type="date" id="depart" required />
+        </div>
+        <div class="input-group">
+          <label>Date de retour</label>
+          <input type="date" id="retour" required />
+        </div>
+     
+  <div class="btns" style="justify-content:center;">
+  <button type="button" class="btn-prev">Précédent</button>
+  <button type="submit" class="btn-submit">Envoyer</button>
+</div>
+     
+    
+    
+
+    </form>
+  </div>
+
+  <script>
+    const nextBtns = document.querySelectorAll(".btn-next");
+    const prevBtns = document.querySelectorAll(".btn-prev");
+    const progress = document.getElementById("progress");
+    const formSteps = document.querySelectorAll(".form-step");
+    const progressSteps = document.querySelectorAll(".progress-step");
+    const recap = document.getElementById("recap");
+
+    let formStepsNum = 0;
+
+    function updateFormSteps() {
+      formSteps.forEach(step => step.classList.remove("form-step-active"));
+      formSteps[formStepsNum].classList.add("form-step-active");
+    }
+
+    function updateProgressbar() {
+      progressSteps.forEach((step, idx) => {
+        if (idx <= formStepsNum) step.classList.add("progress-step-active");
+        else step.classList.remove("progress-step-active");
+      });
+      const activeSteps = document.querySelectorAll(".progress-step-active");
+      progress.style.width =
+        ((activeSteps.length - 1) / (progressSteps.length - 1)) * 100 + "%";
+    }
+
+    nextBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (formStepsNum === 5) {
+          const data = {
+            nom: document.getElementById("nom").value,
+            tel: document.getElementById("telephone").value,
+            email: document.getElementById("email").value,
+            dest: document.getElementById("destination").value,
+            depart: document.getElementById("depart").value,
+            retour: document.getElementById("retour").value,
+            type: document.getElementById("type").value
+          };
+          recap.innerHTML = `
+            <strong>Nom :</strong> ${data.nom}<br>
+            <strong>Téléphone :</strong> ${data.tel}<br>
+            <strong>Email :</strong> ${data.email}<br>
+            <strong>Destination :</strong> ${data.dest}<br>
+            <strong>Départ :</strong> ${data.depart}<br>
+            <strong>Retour :</strong> ${data.retour}<br>
+            <strong>Type :</strong> ${data.type}
+          `;
+        }
+        if (formStepsNum < formSteps.length - 1) formStepsNum++;
+        updateFormSteps();
+        updateProgressbar();
+      });
+    });
+
+    prevBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (formStepsNum > 0) formStepsNum--;
+        updateFormSteps();
+        updateProgressbar();
+      });
+    });
+ // --- ENVOI DES INFORMATIONS SUR WHATSAPP ---
+document.querySelector(".btn-submit").addEventListener("click", function(e) {
+  e.preventDefault();
+
+  // Récupération des champs du formulaire
+  const nom = document.querySelector('input[placeholder="Jean Dupont"]')?.value || "";
+  const tel = document.querySelector('input[placeholder="06 12 34 56 78"]')?.value || "";
+  const email = document.querySelector('input[placeholder="exemple@email.com"]')?.value || "";
+  const destination = document.querySelector('input[placeholder="Paris, Dubaï..."]')?.value || "";
+
+  // Ton numéro WhatsApp (format international, sans le 0)
+  const phoneNumber = "213661302977"; // ⚠️ Remplace par ton numéro réel
+
+  // Message à envoyer
+  const message = `🌍 Nouvelle demande de voyage :
+Nom : ${nom}
+Téléphone : ${tel}
+Email : ${email}
+Destination : ${destination}`;
+
+  // Redirection vers WhatsApp
+  const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank"); // ouvre WhatsApp dans un nouvel onglet
+});
+
+  </script>
+</body>
+</html>
